@@ -1,0 +1,348 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Unbounded Variable', 'Unbounded', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --breakpoint-xs: 26rem;
+}
+
+@theme inline {
+  --color-ink: var(--bg);
+  --color-ink-2: var(--bg-2);
+  --color-fg: var(--fg);
+  --color-dim: var(--fg-dim);
+  --color-mute: var(--fg-mute);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-panel: var(--panel);
+}
+
+:root {
+  --bg: #060608;
+  --bg-2: #0c0c11;
+  --panel: rgba(255, 255, 255, 0.028);
+  --panel-2: rgba(255, 255, 255, 0.05);
+  --line: rgba(236, 235, 230, 0.09);
+  --line-2: rgba(236, 235, 230, 0.16);
+  --fg: #ecebe6;
+  --fg-dim: rgba(236, 235, 230, 0.64);
+  --fg-mute: rgba(236, 235, 230, 0.4);
+  --accent: #d4ff3a;
+  --accent-2: #7c5cff;
+  --accent-ink: #0b0d02;
+  --danger: #ff4d5e;
+  --ok: #3dffa8;
+  --radius: 22px;
+  --container: 1440px;
+  --gutter: clamp(16px, 3.2vw, 40px);
+  color-scheme: dark;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+body {
+  min-height: 100svh;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------- lenis ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ---------- layout primitives ---------- */
+.container-x {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'zero' 1, 'ss01' 1;
+  letter-spacing: 0.02em;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-mute);
+}
+
+.hairline {
+  border-color: var(--line);
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* subtle grid backdrop for technical panels */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(236, 235, 230, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 235, 230, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ---------- noise grain overlay ---------- */
+.grain {
+  /* stays inside the viewport (an oversized fixed layer widens the scroll area on mobile) */
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(6) infinite;
+  mix-blend-mode: overlay;
+}
+@keyframes grain {
+  0% { background-position: 0 0; }
+  20% { background-position: -37px 23px; }
+  40% { background-position: 29px -51px; }
+  60% { background-position: -61px -13px; }
+  80% { background-position: 41px 37px; }
+  100% { background-position: 0 0; }
+}
+
+/* ---------- custom cursor ---------- */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ---------- range slider ---------- */
+input[type='range'].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  touch-action: pan-y;
+}
+input[type='range'].slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--accent) var(--fill, 50%), var(--line-2) var(--fill, 50%));
+  border-radius: 2px;
+}
+input[type='range'].slider::-moz-range-track {
+  height: 2px;
+  background: var(--line-2);
+}
+input[type='range'].slider::-moz-range-progress {
+  height: 2px;
+  background: var(--accent);
+}
+input[type='range'].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  transition: transform 0.2s;
+}
+input[type='range'].slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+input[type='range'].slider:active::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+
+/* ---------- spotlight card ---------- */
+.spot {
+  --mx: 50%;
+  --my: 50%;
+  --spot-o: 0;
+  position: relative;
+  isolation: isolate;
+}
+.spot > .spot-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(360px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 85%, transparent), transparent 45%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--spot-o);
+  transition: opacity 0.35s;
+  pointer-events: none;
+  z-index: 2;
+}
+.spot > .spot-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(520px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 9%, transparent), transparent 50%);
+  opacity: var(--spot-o);
+  transition: opacity 0.35s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- kinetic text ---------- */
+.k-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.k-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.k-char {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ---------- marquee ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.caret::after {
+  content: '▍';
+  animation: blink 1s steps(1) infinite;
+  color: var(--accent);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+
+/* ---------- X-RAY / architecture view ---------- */
+html.xray [data-xray] {
+  outline: 1px dashed color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: -1px;
+}
+html.xray [data-xray]::before {
+  content: '<' attr(data-xray) '/>';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  padding: 2px 6px;
+  font: 500 9.5px/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--accent-ink);
+  background: var(--accent);
+  pointer-events: none;
+  white-space: nowrap;
+}
+html.xray .xray-hide {
+  opacity: 0.15;
+}
+html.xray img,
+html.xray .xray-mute {
+  filter: grayscale(1) contrast(1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* hide scrollbars in horizontally scrollable chip rows (no page-level overflow) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+[data-lenis-prevent] {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
